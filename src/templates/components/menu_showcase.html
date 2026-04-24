@@ -1,0 +1,65 @@
+<!-- Menu Showcase Section -->
+<section class="menu-showcase" id="menu">
+    <div class="menu-bg-pattern"></div>
+    <div class="menu-container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-label">Our Menu</span>
+            <h2 class="section-title">Signature <span class="highlight">Dishes</span></h2>
+            <p class="section-subtitle">Discover our chef's most beloved creations</p>
+        </div>
+
+        <div class="menu-grid">
+            {% for item in featured_items %}
+            <div class="menu-card" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
+                <div class="menu-card-image">
+                    <div class="card-image-placeholder" style="background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);">
+                        <div class="placeholder-icon">
+                            {% if item.category.value == 'Tagine Specialties' %}
+                            <i class="fas fa-fire"></i>
+                            {% elif item.category.value == 'Couscous Specialties' %}
+                            <i class="fas fa-bowl-rice"></i>
+                            {% elif item.category.value == 'Appetizers' %}
+                            <i class="fas fa-plate-wheat"></i>
+                            {% else %}
+                            <i class="fas fa-utensils"></i>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% if item.is_featured %}
+                    <div class="card-badge">Chef's Pick</div>
+                    {% endif %}
+                    {% if item.is_vegetarian %}
+                    <div class="card-badge veg">Vegetarian</div>
+                    {% endif %}
+                    <div class="card-overlay">
+                        <button class="card-quick-view" onclick="showItemDetail('{{ item.id }}')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="menu-card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">{{ item.name }}</h3>
+                        <span class="card-price">{{ item.price }} MAD</span>
+                    </div>
+                    <p class="card-description">{{ item.description }}</p>
+                    <div class="card-meta">
+                        <span class="spice-level spice-{{ item.spice_level.value|lower }}">
+                            <i class="fas fa-pepper-hot"></i>
+                            {{ item.spice_level.value }}
+                        </span>
+                        <span class="category-tag">{{ item.category.value }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="menu-cta" data-aos="fade-up">
+            <a href="{{ url_for('menu') }}" class="btn-primary btn-large">
+                <span>View Full Menu</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>

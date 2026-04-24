@@ -1,0 +1,72 @@
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-pattern"></div>
+    <div class="footer-content">
+        <div class="footer-grid">
+            <!-- Brand Column -->
+            <div class="footer-brand">
+                <h3 class="footer-logo">{{ restaurant_name }}</h3>
+                <p class="footer-tagline">{{ tagline }}</p>
+                <div class="footer-social">
+                    <a href="{{ social_media.instagram }}" target="_blank" class="social-link" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="{{ social_media.facebook }}" target="_blank" class="social-link" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="{{ social_media.tripadvisor }}" target="_blank" class="social-link" aria-label="TripAdvisor">
+                        <i class="fab fa-tripadvisor"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-links">
+                <h4 class="footer-title">Quick Links</h4>
+                <ul>
+                    <li><a href="{{ url_for('menu') }}">Our Menu</a></li>
+                    <li><a href="{{ url_for('reservation') }}">Reservations</a></li>
+                    <li><a href="{{ url_for('about') }}">About Us</a></li>
+                    <li><a href="{{ url_for('gallery') }}">Gallery</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="footer-contact">
+                <h4 class="footer-title">Contact Us</h4>
+                <ul>
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>{{ address }}</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:{{ phone }}">{{ phone }}</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:{{ email }}">{{ email }}</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Opening Hours -->
+            <div class="footer-hours">
+                <h4 class="footer-title">Opening Hours</h4>
+                <ul>
+                    {% for day, hours in opening_hours.items() %}
+                    <li>
+                        <span class="day">{{ day|title }}</span>
+                        <span class="hours">{{ hours }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; {{ current_year }} {{ restaurant_name }}. All rights reserved.</p>
+            <p class="footer-credit">Crafted with <i class="fas fa-heart"></i> in Morocco</p>
+        </div>
+    </div>
+</footer>

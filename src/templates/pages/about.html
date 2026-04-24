@@ -1,0 +1,121 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Our Story - {{ restaurant_name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="page-header about-header">
+    <div class="header-bg"></div>
+    <div class="header-content">
+        <span class="header-label">Since 2001</span>
+        <h1>Our <span class="highlight">Story</span></h1>
+        <p>A journey of passion, tradition, and authentic Moroccan hospitality</p>
+    </div>
+</section>
+
+<section class="about-story">
+    <div class="story-container">
+        <div class="story-timeline">
+            <div class="timeline-item" data-aos="fade-right">
+                <div class="timeline-year">2001</div>
+                <div class="timeline-content">
+                    <h3>The Beginning</h3>
+                    <p>Founded by Chef Youssef Alami, {{ restaurant_name }} opened its doors with a simple mission: to share the authentic flavors of his grandmother's kitchen with the world.</p>
+                </div>
+            </div>
+            <div class="timeline-item" data-aos="fade-left">
+                <div class="timeline-year">2008</div>
+                <div class="timeline-content">
+                    <h3>Expanding Traditions</h3>
+                    <p>We introduced our famous rooftop terrace, offering diners a view of the sunset while enjoying traditional mint tea and pastries.</p>
+                </div>
+            </div>
+            <div class="timeline-item" data-aos="fade-right">
+                <div class="timeline-year">2015</div>
+                <div class="timeline-content">
+                    <h3>Award Recognition</h3>
+                    <p>Recognized as one of the top Moroccan restaurants in North Africa, our commitment to authenticity earned us the prestigious Culinary Heritage Award.</p>
+                </div>
+            </div>
+            <div class="timeline-item" data-aos="fade-left">
+                <div class="timeline-year">2026</div>
+                <div class="timeline-content">
+                    <h3>Today</h3>
+                    <p>Continuing our legacy, we now welcome guests from around the world, offering an immersive cultural experience through food, music, and Moroccan hospitality.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="about-values">
+    <div class="values-container">
+        <h2 class="section-title" data-aos="fade-up">Our <span class="highlight">Values</span></h2>
+        <div class="values-grid">
+            <div class="value-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="value-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3>Passion</h3>
+                <p>Every dish is prepared with love and dedication to Moroccan culinary traditions.</p>
+            </div>
+            <div class="value-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="value-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3>Freshness</h3>
+                <p>We source the finest local ingredients daily from the markets of Casablanca.</p>
+            </div>
+            <div class="value-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="value-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Community</h3>
+                <p>We believe in bringing people together around the table, just like in Morocco.</p>
+            </div>
+            <div class="value-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="value-icon">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <h3>Authenticity</h3>
+                <p>From our spices to our decor, every detail reflects true Moroccan culture.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="about-team">
+    <div class="team-container">
+        <h2 class="section-title" data-aos="fade-up">Meet Our <span class="highlight">Team</span></h2>
+        <div class="team-grid">
+            <div class="team-member" data-aos="fade-up" data-aos-delay="0">
+                <div class="member-photo" style="background: linear-gradient(135deg, #2C1810, #8B4513);">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3>Chef Youssef Alami</h3>
+                <p class="member-role">Founder & Head Chef</p>
+                <p class="member-bio">25 years of experience in royal kitchens of Fez and Marrakech.</p>
+            </div>
+            <div class="team-member" data-aos="fade-up" data-aos-delay="100">
+                <div class="member-photo" style="background: linear-gradient(135deg, #2C1810, #8B4513);">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3>Fatima Benkirane</h3>
+                <p class="member-role">Pastry Chef</p>
+                <p class="member-bio">Specialist in traditional Moroccan pastries and desserts.</p>
+            </div>
+            <div class="team-member" data-aos="fade-up" data-aos-delay="200">
+                <div class="member-photo" style="background: linear-gradient(135deg, #2C1810, #8B4513);">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3>Omar Idrissi</h3>
+                <p class="member-role">Restaurant Manager</p>
+                <p class="member-bio">Ensuring every guest experiences true Moroccan hospitality.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

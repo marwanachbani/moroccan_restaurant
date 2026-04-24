@@ -1,0 +1,53 @@
+<!-- Hero Section -->
+<section class="hero" id="hero">
+    <div class="hero-background">
+        <div class="hero-slideshow">
+            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1541518763669-27fef04b14ea?w=1920&q=80')"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1920&q=80')"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&q=80')"></div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-pattern"></div>
+    </div>
+
+    <div class="hero-content">
+        <div class="hero-badge" data-aos="fade-down">
+            <span class="badge-star"><i class="fas fa-star"></i></span>
+            <span>Authentic Moroccan Cuisine</span>
+        </div>
+
+        <h1 class="hero-title" data-aos="fade-up" data-aos-delay="200">
+            <span class="title-line">Experience the</span>
+            <span class="title-line highlight">Magic of Morocco</span>
+        </h1>
+
+        <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="400">
+            Where ancient recipes meet modern elegance. A culinary journey through the heart of Moroccan tradition.
+        </p>
+
+        <div class="hero-actions" data-aos="fade-up" data-aos-delay="600">
+            <a href="{{ url_for('menu') }}" class="btn-primary">
+                <span>Explore Menu</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="{{ url_for('reservation') }}" class="btn-secondary">
+                <span>Book a Table</span>
+                <i class="fas fa-calendar-check"></i>
+            </a>
+        </div>
+
+        <div class="hero-scroll" data-aos="fade-up" data-aos-delay="800">
+            <div class="scroll-indicator">
+                <span>Scroll to explore</span>
+                <div class="scroll-mouse">
+                    <div class="scroll-wheel"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating decorative elements -->
+    <div class="floating-spice spice-1"><i class="fas fa-pepper-hot"></i></div>
+    <div class="floating-spice spice-2"><i class="fas fa-leaf"></i></div>
+    <div class="floating-spice spice-3"><i class="fas fa-mortar-pestle"></i></div>
+</section>

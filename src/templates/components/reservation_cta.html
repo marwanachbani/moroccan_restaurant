@@ -1,0 +1,100 @@
+<!-- Reservation CTA Section -->
+<section class="reservation-cta" id="reservation">
+    <div class="reservation-bg">
+        <div class="bg-pattern"></div>
+    </div>
+    <div class="reservation-content">
+        <div class="reservation-text" data-aos="fade-right">
+            <span class="section-label">Reservations</span>
+            <h2 class="section-title">Book Your <span class="highlight">Table</span></h2>
+            <p>Experience an unforgettable evening of Moroccan hospitality. Reserve your table now and let us prepare a magical dining experience for you.</p>
+
+            <div class="reservation-features">
+                <div class="r-feature">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Instant confirmation via WhatsApp</span>
+                </div>
+                <div class="r-feature">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Special occasion arrangements</span>
+                </div>
+                <div class="r-feature">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Private dining available</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="reservation-form-wrapper" data-aos="fade-left">
+            <form class="reservation-form" action="{{ url_for('reservation') }}" method="POST" id="reservationForm">
+                <div class="form-header">
+                    <h3>Reserve Now</h3>
+                    <p>We'll confirm via WhatsApp</p>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input type="text" name="name" placeholder="Your Name" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <i class="fas fa-phone"></i>
+                            <input type="tel" name="phone" placeholder="Phone Number" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <i class="fas fa-users"></i>
+                            <select name="guests" required>
+                                <option value="">Guests</option>
+                                {% for i in range(1, 13) %}
+                                <option value="{{ i }}">{{ i }} {% if i == 1 %}Person{% else %}People{% endif %}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <i class="fas fa-calendar"></i>
+                            <input type="date" name="date" required min="{{ current_year }}-04-24">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <i class="fas fa-clock"></i>
+                            <select name="time" required>
+                                <option value="">Time</option>
+                                <option value="12:00">12:00 PM</option>
+                                <option value="13:00">1:00 PM</option>
+                                <option value="14:00">2:00 PM</option>
+                                <option value="19:00">7:00 PM</option>
+                                <option value="20:00">8:00 PM</option>
+                                <option value="21:00">9:00 PM</option>
+                                <option value="22:00">10:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-wrapper textarea-wrapper">
+                        <i class="fas fa-comment"></i>
+                        <textarea name="special_requests" placeholder="Special requests (allergies, celebrations...)"></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <span>Send via WhatsApp</span>
+                    <i class="fab fa-whatsapp"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</section>

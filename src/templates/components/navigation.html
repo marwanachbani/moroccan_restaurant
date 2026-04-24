@@ -1,0 +1,62 @@
+<!-- Navigation -->
+<nav id="navbar" class="navbar">
+    <div class="nav-container">
+        <a href="{{ url_for('index') }}" class="nav-logo">
+            <div class="logo-icon">
+                <svg viewBox="0 0 100 100" class="logo-svg">
+                    <path class="logo-path" d="M50 5 L90 25 L90 75 L50 95 L10 75 L10 25 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <circle class="logo-circle" cx="50" cy="50" r="20" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path class="logo-detail" d="M35 50 Q50 35 65 50 Q50 65 35 50" fill="currentColor"/>
+                </svg>
+            </div>
+            <span class="logo-text">{{ restaurant_name }}</span>
+        </a>
+
+        <div class="nav-menu" id="navMenu">
+            <a href="{{ url_for('index') }}" class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">
+                <span class="nav-link-text">Home</span>
+                <span class="nav-link-hover"></span>
+            </a>
+            <a href="{{ url_for('menu') }}" class="nav-link {% if request.endpoint == 'menu' %}active{% endif %}">
+                <span class="nav-link-text">Menu</span>
+                <span class="nav-link-hover"></span>
+            </a>
+            <a href="{{ url_for('about') }}" class="nav-link {% if request.endpoint == 'about' %}active{% endif %}">
+                <span class="nav-link-text">Our Story</span>
+                <span class="nav-link-hover"></span>
+            </a>
+            <a href="{{ url_for('gallery') }}" class="nav-link {% if request.endpoint == 'gallery' %}active{% endif %}">
+                <span class="nav-link-text">Gallery</span>
+                <span class="nav-link-hover"></span>
+            </a>
+            <a href="{{ url_for('contact') }}" class="nav-link {% if request.endpoint == 'contact' %}active{% endif %}">
+                <span class="nav-link-text">Contact</span>
+                <span class="nav-link-hover"></span>
+            </a>
+        </div>
+
+        <div class="nav-actions">
+            <a href="{{ url_for('reservation') }}" class="btn-reservation">
+                <span class="btn-text">Reserve Table</span>
+                <span class="btn-icon"><i class="fas fa-calendar-alt"></i></span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <a href="{{ url_for('index') }}" class="mobile-link">Home</a>
+            <a href="{{ url_for('menu') }}" class="mobile-link">Menu</a>
+            <a href="{{ url_for('about') }}" class="mobile-link">Our Story</a>
+            <a href="{{ url_for('gallery') }}" class="mobile-link">Gallery</a>
+            <a href="{{ url_for('contact') }}" class="mobile-link">Contact</a>
+            <a href="{{ url_for('reservation') }}" class="mobile-btn-reservation">Reserve Table</a>
+        </div>
+    </div>
+</nav>

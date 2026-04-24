@@ -1,0 +1,26 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}{{ restaurant_name }} - {{ tagline }}{% endblock %}
+
+{% block content %}
+    {% include 'components/hero.html' %}
+    {% include 'components/stats.html' %}
+    {% include 'components/about_section.html' %}
+    {% include 'components/menu_showcase.html' %}
+    {% include 'components/gallery_preview.html' %}
+    {% include 'components/testimonials.html' %}
+    {% include 'components/reservation_cta.html' %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Initialize AOS-like animations
+    document.addEventListener('DOMContentLoaded', function() {
+        initScrollAnimations();
+        initHeroSlider();
+        initTestimonialSlider();
+        initCounterAnimation();
+        initGalleryMasonry();
+    });
+</script>
+{% endblock %}

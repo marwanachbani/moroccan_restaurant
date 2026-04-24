@@ -1,0 +1,65 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Menu - {{ restaurant_name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/menu.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="header-bg"></div>
+    <div class="header-content">
+        <span class="header-label">Discover</span>
+        <h1>Our <span class="highlight">Menu</span></h1>
+        <p>A culinary journey through Morocco's finest flavors</p>
+    </div>
+</section>
+
+<section class="menu-page">
+    <div class="menu-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        {% for category in categories %}
+        <button class="filter-btn" data-filter="{{ category.value }}">{{ category.value }}</button>
+        {% endfor %}
+    </div>
+
+    <div class="menu-categories">
+        {% for category_name, items in menu_by_category.items() %}
+        <div class="menu-category-section" data-category="{{ category_name }}">
+            <h2 class="category-title">{{ category_name }}</h2>
+            <div class="category-items">
+                {% for item in items %}
+                <div class="menu-item-card">
+                    <div class="item-image">
+                        <div class="item-placeholder" style="background: linear-gradient(135deg, #2C1810, #8B4513);">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3>{{ item.name }}</h3>
+                            <span class="item-price">{{ item.price }} MAD</span>
+                        </div>
+                        <p>{{ item.description }}</p>
+                        <div class="item-meta">
+                            <span class="spice-badge spice-{{ item.spice_level.value|lower }}">
+                                <i class="fas fa-pepper-hot"></i> {{ item.spice_level.value }}
+                            </span>
+                            {% if item.is_vegetarian %}
+                            <span class="veg-badge"><i class="fas fa-leaf"></i> Vegetarian</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/menu.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,197 @@
+/* ============================================
+   MENU PAGE STYLES
+   ============================================ */
+
+.menu-page {
+    padding: 60px 0 120px;
+    background: var(--color-cream);
+    min-height: 60vh;
+}
+
+.menu-filters {
+    max-width: 1400px;
+    margin: 0 auto 50px;
+    padding: 0 30px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.filter-btn {
+    padding: 12px 28px;
+    border: 2px solid var(--color-primary);
+    background: transparent;
+    color: var(--color-secondary);
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--color-primary);
+    color: var(--color-secondary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.menu-categories {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+.menu-category-section {
+    margin-bottom: 60px;
+}
+
+.menu-category-section.hidden {
+    display: none;
+}
+
+.category-title {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--color-secondary);
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid rgba(193, 154, 107, 0.3);
+    display: inline-block;
+}
+
+.category-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+}
+
+.menu-item-card {
+    display: flex;
+    gap: 20px;
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition-fast);
+    border: 1px solid transparent;
+}
+
+.menu-item-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(193, 154, 107, 0.3);
+}
+
+.item-image {
+    flex-shrink: 0;
+    width: 120px;
+    height: 120px;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.item-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 2rem;
+}
+
+.item-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 10px;
+}
+
+.item-header h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--color-secondary);
+}
+
+.item-price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    white-space: nowrap;
+}
+
+.item-content > p {
+    color: var(--color-text-light);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.item-meta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.spice-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.spice-mild {
+    background: rgba(76, 175, 80, 0.1);
+    color: #4CAF50;
+}
+
+.spice-medium {
+    background: rgba(255, 152, 0, 0.1);
+    color: #FF9800;
+}
+
+.spice-spicy {
+    background: rgba(244, 67, 54, 0.1);
+    color: #F44336;
+}
+
+.veg-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    background: rgba(76, 175, 80, 0.1);
+    color: #4CAF50;
+    border-radius: 15px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .menu-item-card {
+        flex-direction: column;
+    }
+
+    .item-image {
+        width: 100%;
+        height: 180px;
+    }
+
+    .category-items {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,59 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Gallery - {{ restaurant_name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/gallery.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="page-header gallery-header">
+    <div class="header-bg"></div>
+    <div class="header-content">
+        <span class="header-label">Visual Journey</span>
+        <h1>Our <span class="highlight">Gallery</span></h1>
+        <p>Explore the beauty of Moroccan dining</p>
+    </div>
+</section>
+
+<section class="gallery-page">
+    <div class="gallery-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="interior">Interior</button>
+        <button class="filter-btn" data-filter="food">Food</button>
+        <button class="filter-btn" data-filter="events">Events</button>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+        {% for image in images %}
+        <div class="gallery-item-large" data-category="{{ image.category }}" data-aos="fade-up" data-aos-delay="{{ loop.index * 50 }}">
+            <div class="gallery-image-large" style="background: linear-gradient(135deg, #2C1810, #8B4513, #D2691E);">
+                <div class="gallery-placeholder">
+                    <i class="fas fa-image"></i>
+                    <span>{{ image.caption }}</span>
+                </div>
+            </div>
+            <div class="gallery-item-overlay">
+                <h4>{{ image.caption }}</h4>
+                <span>{{ image.category|title }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose"><i class="fas fa-times"></i></button>
+    <button class="lightbox-nav prev" id="lightboxPrev"><i class="fas fa-chevron-left"></i></button>
+    <button class="lightbox-nav next" id="lightboxNext"><i class="fas fa-chevron-right"></i></button>
+    <div class="lightbox-content">
+        <div class="lightbox-image"></div>
+        <div class="lightbox-caption"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/gallery.js') }}"></script>
+{% endblock %}

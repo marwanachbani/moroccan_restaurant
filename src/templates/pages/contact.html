@@ -1,0 +1,82 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Contact Us - {{ restaurant_name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/contact.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="page-header contact-header">
+    <div class="header-bg"></div>
+    <div class="header-content">
+        <span class="header-label">Get in Touch</span>
+        <h1>Contact <span class="highlight">Us</span></h1>
+        <p>We'd love to hear from you</p>
+    </div>
+</section>
+
+<section class="contact-page">
+    <div class="contact-container">
+        <div class="contact-info-grid">
+            <div class="contact-card" data-aos="fade-up" data-aos-delay="0">
+                <div class="contact-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3>Visit Us</h3>
+                <p>{{ address }}</p>
+                <a href="https://maps.google.com/?q={{ address|urlencode }}" target="_blank" class="contact-link">Get Directions</a>
+            </div>
+
+            <div class="contact-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="contact-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <h3>Call Us</h3>
+                <p>{{ phone }}</p>
+                <a href="tel:{{ phone }}" class="contact-link">Call Now</a>
+            </div>
+
+            <div class="contact-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3>Email Us</h3>
+                <p>{{ email }}</p>
+                <a href="mailto:{{ email }}" class="contact-link">Send Email</a>
+            </div>
+
+            <div class="contact-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="contact-icon">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <h3>WhatsApp</h3>
+                <p>Quick Response</p>
+                <a href="{{ whatsapp_link }}" target="_blank" class="contact-link">Chat Now</a>
+            </div>
+        </div>
+
+        <div class="contact-map-section">
+            <div class="map-container" data-aos="fade-up">
+                <div class="map-placeholder">
+                    <i class="fas fa-map"></i>
+                    <p>Interactive Map</p>
+                    <span>Google Maps Integration</span>
+                </div>
+            </div>
+
+            <div class="contact-hours" data-aos="fade-up">
+                <h3>Opening Hours</h3>
+                <ul class="hours-list">
+                    {% for day, hours in opening_hours.items() %}
+                    <li>
+                        <span class="day">{{ day|title }}</span>
+                        <span class="time">{{ hours }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

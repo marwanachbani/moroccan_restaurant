@@ -1,0 +1,52 @@
+<!-- Testimonials Section -->
+<section class="testimonials" id="testimonials">
+    <div class="testimonials-bg"></div>
+    <div class="testimonials-container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-label">Testimonials</span>
+            <h2 class="section-title">What Our <span class="highlight">Guests</span> Say</h2>
+        </div>
+
+        <div class="testimonials-slider" id="testimonialsSlider">
+            <div class="testimonials-track">
+                {% for testimonial in testimonials %}
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="{{ loop.index * 150 }}">
+                    <div class="testimonial-quote">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <div class="testimonial-rating">
+                        {% for i in range(testimonial.rating) %}
+                        <i class="fas fa-star"></i>
+                        {% endfor %}
+                        {% for i in range(5 - testimonial.rating) %}
+                        <i class="far fa-star"></i>
+                        {% endfor %}
+                    </div>
+                    <p class="testimonial-text">"{{ testimonial.comment }}"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <div class="avatar-placeholder" style="background: linear-gradient(135deg, #C19A6B, #8B4513);">
+                                <span>{{ testimonial.name[0] }}</span>
+                            </div>
+                        </div>
+                        <div class="author-info">
+                            <h4>{{ testimonial.name }}</h4>
+                            <span>{{ testimonial.date }}</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="slider-controls">
+                <button class="slider-btn prev" id="testPrev" aria-label="Previous testimonial">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="slider-dots" id="testDots"></div>
+                <button class="slider-btn next" id="testNext" aria-label="Next testimonial">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
